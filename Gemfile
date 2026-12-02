@@ -91,7 +91,7 @@ gem 'sorcery'
 gem 'ranked-model'
 
 # 高速なハッシュ関数ライブラリ
-gem 'cfnv'
+gem 'cfnv', github: 'cre-ne-jp/cfnv'
 
 # コンソールとして pry を使う
 gem 'pry-rails'
