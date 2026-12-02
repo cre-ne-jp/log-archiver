@@ -55,7 +55,7 @@ class ChannelsDaysShowLinkingToKeywordTest < ActionDispatch::IntegrationTest
                    '".a Sword World 2.0": キーワード部分のリンク先が正しい')
     end
 
-    assert_select('#c110eb57c .message dd a', 1) do |links|
+    assert_select('#c910eb57c .message dd a', 1) do |links|
       assert_equal(expected_keyword_path, links[0]['href'],
                    '".k SWORD WORLD 2.0": キーワード部分のリンク先が正しい')
     end
@@ -74,7 +74,7 @@ class ChannelsDaysShowLinkingToKeywordTest < ActionDispatch::IntegrationTest
                   { text: '.a Sword World 2.0', count: 1 },
                   '".a Sword World 2.0": キーワード部分のリンク先が正しい')
 
-    assert_select('#c110eb57c .message dd',
+    assert_select('#c910eb57c .message dd',
                   { text: '.k SWORD WORLD 2.0', count: 1 },
                   '".k SWORD WORLD 2.0": キーワード部分のリンク先が正しい')
 
@@ -116,7 +116,7 @@ class ChannelsDaysShowLinkingToKeywordTest < ActionDispatch::IntegrationTest
         { text: '01:24:05', count: 1 },
         'ヘッダ: ".k SWORD WORLD 2.0": リンク（時刻表記）が存在する'
       ) do |links|
-        assert_equal('#c110eb57c', links[0]['href'],
+        assert_equal('#c910eb57c', links[0]['href'],
                      'ヘッダ: ".k SWORD WORLD 2.0": リンク先が正しい')
       end
 
