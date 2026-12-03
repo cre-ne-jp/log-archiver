@@ -84,6 +84,14 @@ pidfile File.expand_path('../../tmp/pids/puma.pid', __FILE__) unless ENV["PIDFIL
 workers ENV.fetch("WEB_CONCURRENCY") { 3 }
 
 cluster do
+  # Use the `preload_app!` method when specifying a `workers` number.
+  # This directive tells Puma to first boot the application and load code
+  # before forking the application. This takes advantage of Copy On Write
+  # process behavior so workers use less memory. If you use this option
+  # you need to make sure to reconnect any threads in the `on_worker_boot`
+  # block.
+  preload_app!
+
   before_fork do
     # If you are preloading your application and using Active Record, it's
     # recommended that you close any connections to the database before
@@ -101,14 +109,6 @@ cluster do
     end
     PumaWorkerKiller.start
   end
-
-  # Use the `preload_app!` method when specifying a `workers` number.
-  # This directive tells Puma to first boot the application and load code
-  # before forking the application. This takes advantage of Copy On Write
-  # process behavior so workers use less memory. If you use this option
-  # you need to make sure to reconnect any threads in the `on_worker_boot`
-  # block.
-  preload_app!
 
   # The code in the `before_worker_boot` will be called if you are using
   # clustered mode by specifying a number of `workers`. After each worker
