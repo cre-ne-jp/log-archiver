@@ -133,10 +133,7 @@ group :test do
   gem 'rubocop'
   gem 'rubocop-rails'
 
-  # Workaround for cc-test-reporter with SimpleCov 0.18.
-  # Stop upgrading SimpleCov until the following issue will be resolved.
-  # https://github.com/codeclimate/test-reporter/issues/418
-  gem 'simplecov', '~> 0.22'
+  gem 'simplecov'
 
   # Adds support for Capybara system testing and selenium driver
   gem 'capybara', '>= 3.26'
