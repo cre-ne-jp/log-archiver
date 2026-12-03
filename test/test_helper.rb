@@ -8,7 +8,7 @@ require 'simplecov'
 # カバレッジ測定開始
 SimpleCov.start do
   # ライブラリを無視する
-  add_filter('/vendor/')
+  skip('vendor/')
 end
 
 require 'factory_bot_rails'
