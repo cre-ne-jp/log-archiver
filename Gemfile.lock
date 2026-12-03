@@ -314,7 +314,7 @@ GEM
     pry-rails (0.3.11)
       pry (>= 0.13.0)
     public_suffix (7.1.0)
-    puma (6.6.1)
+    puma (7.2.4)
       nio4r (~> 2.0)
     puma_worker_killer (1.0.0)
       bigdecimal (>= 2.0)
@@ -555,7 +555,7 @@ DEPENDENCIES
   nokogiri
   ostruct
   pry-rails
-  puma (< 7)
+  puma (< 8)
   puma_worker_killer
   rails (~> 8.1.0)
   rails-controller-testing
@@ -583,4 +583,4 @@ DEPENDENCIES
   xmlrpc
 
 BUNDLED WITH
-  4.0.24
+   2.6.9

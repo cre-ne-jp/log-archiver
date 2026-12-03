@@ -48,8 +48,9 @@ worker_timeout 3600 if ENV.fetch("RAILS_ENV", "development") == "development"
 if ENV.fetch("RAILS_ENV", "development") == "development"
   bind "tcp://0.0.0.0:3000"
 else
-  port ENV.fetch("PORT") { 8081 }
+  #port ENV.fetch("PORT") { 8081 }
   #bind "unix://#{rails_root}/tmp/sockets/puma.sock"
+  bind ENV.fetch("BIND") { "tcp://#{default_host}:3000" }
 end
 
 # Specifies the `environment` that Puma will run in.
@@ -82,14 +83,6 @@ pidfile File.expand_path('../../tmp/pids/puma.pid', __FILE__) unless ENV["PIDFIL
 # processes).
 workers ENV.fetch("WEB_CONCURRENCY") { 3 }
 
-# Use the `preload_app!` method when specifying a `workers` number.
-# This directive tells Puma to first boot the application and load code
-# before forking the application. This takes advantage of Copy On Write
-# process behavior so workers use less memory. If you use this option
-# you need to make sure to reconnect any threads in the `on_worker_boot`
-# block.
-preload_app!
-
 before_fork do
   # If you are preloading your application and using Active Record, it's
   # recommended that you close any connections to the database before workers
@@ -116,6 +109,6 @@ end
 # cannot share connections between processes.
 # process behavior so workers use less memory.
 #
-on_worker_boot do
+before_worker_boot do
   ActiveRecord::Base.establish_connection if defined?(ActiveRecord)
 end
