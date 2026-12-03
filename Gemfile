@@ -56,7 +56,7 @@ gem 'meta-tags'
 # gem 'bcrypt', '~> 3.1.7'
 
 # Use Puma as the app server
-gem 'puma', '< 7'
+gem 'puma', '< 9'
 gem 'puma_worker_killer'
 
 # Use Capistrano for deployment

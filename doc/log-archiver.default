@@ -6,9 +6,10 @@ RAILS_ENV=production
 # データベースのパスワード
 LOG_ARCHIVER_DATABASE_PASSWORD=
 
-# PORT
-# Puma が接続を待機するポート番号
-#PORT=8081
+# BIND
+# Puma が接続を待機するパス
+#BIND='unix:///srv/log.irc.cre.jp/log-archiver/tmp/sockets/puma.sock'
+#BIND='tcp://localhost:3000'
 
 # SECRET_KEY_BASE
 # セッションを安全に保つための鍵になる文字列です。
